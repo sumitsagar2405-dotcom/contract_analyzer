@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #f7f5f0;
+    color: #0b182c;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #e8d5aa;
+    color: #07101e;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-executive transition-all duration-200 hover:bg-navy-800 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  .btn-brass {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-gradient px-5 py-3 text-sm font-bold text-navy-950 shadow-brass transition-all duration-200 hover:brightness-105 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-parchment-300 bg-white px-5 py-3 text-sm font-semibold text-navy-900 transition-all duration-200 hover:border-navy-700/30 hover:bg-parchment-50 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/10 hover:border-brass-300/40;
+  }
+
+  .card-executive {
+    @apply rounded-2xl border border-parchment-300/80 bg-white shadow-sm transition-all duration-200;
+  }
+
+  .card-executive-hover {
+    @apply card-executive hover:border-brass-300/80 hover:shadow-executive hover:-translate-y-0.5;
+  }
+
+  .input-executive {
+    @apply w-full rounded-xl border border-parchment-300 bg-white px-4 py-2.5 text-sm text-navy-900 placeholder:text-slate-400 transition-colors focus:border-brass-500 focus:outline-none focus:ring-2 focus:ring-brass-200/60;
+  }
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eeeae2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5bdb0;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a67a27;
+}
+
+/* Animated gradient text */
+.text-gold-shimmer {
+  background: linear-gradient(120deg, #e8d5aa 0%, #c59638 40%, #f4ecda 60%, #c59638 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+
+/* Print layout styling for Analysis Reports */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}
